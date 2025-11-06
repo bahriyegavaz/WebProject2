@@ -1,0 +1,5 @@
+[
+  { "id": 1, "type": "Small", "capacity": 2000, "current_load": 0, "status": "Empty" },
+  { "id": 2, "type": "Medium", "capacity": 5000, "current_load": 0, "status": "Empty" },
+  { "id": 3, "type": "Large", "capacity": 10000, "current_load": 0, "status": "Empty" }
+]

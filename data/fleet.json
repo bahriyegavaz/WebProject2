@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ship1",
+    "name": "TransMugla Voyager",
+    "type": "Ship",
+    "capacityKg": 500000,
+    "fuelCost": 5000,
+    "crewCost": 15000,
+    "maintenance": 8000,
+    "status": "Available"
+  },
+  {
+    "id": "ship2",
+    "name": "TransMugla Explorer",
+    "type": "Ship",
+    "capacityKg": 750000,
+    "fuelCost": 7500,
+    "crewCost": 20000,
+    "maintenance": 12000,
+    "status": "Available"
+  },
+  {
+    "id": "truck1",
+    "name": "TransMugla Hauler 1",
+    "type": "Truck",
+    "capacityKg": 20000,
+    "fuelCost": 800,
+    "driverCost": 3000,
+    "maintenance": 1500,
+    "status": "Available"
+  },
+  {
+    "id": "truck2",
+    "name": "TransMugla Hauler 2",
+    "type": "Truck",
+    "capacityKg": 20000,
+    "fuelCost": 800,
+    "driverCost": 3000,
+    "maintenance": 1500,
+    "status": "Available"
+  },
+  {
+    "id": "truck3",
+    "name": "TransMugla Hauler 3",
+    "type": "Truck",
+    "capacityKg": 25000,
+    "fuelCost": 1000,
+    "driverCost": 3500,
+    "maintenance": 2000,
+    "status": "Available"
+  }
+]

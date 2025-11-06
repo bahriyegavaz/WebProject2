@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TransMugla Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body class="admin-body">
+  <aside class="sidebar">
+    <h2>TransMugla Admin</h2>
+    <nav class="admin-nav">
+      <a href="index.html" class="nav-button" style="background-color: #dc2626; color: white; text-decoration: none; display: block; text-align: center;">
+        ← Back to Home
+      </a>
+      <button class="nav-button active" data-tab="shipments">
+        📦 Shipments
+      </button>
+      <button class="nav-button" data-tab="optimization">
+        🚚 Container Optimization
+      </button>
+      <button class="nav-button" data-tab="fleet">
+        🚢 Fleet Management
+      </button>
+      <button class="nav-button" data-tab="inventory">
+        📦 Inventory
+      </button>
+      <button class="nav-button" data-tab="financials">
+        💰 Financials
+      </button>
+      <button class="nav-button" data-tab="reports">
+        📊 Reports
+      </button>
+    </nav>
+  </aside>
+
+  <main class="admin-main">
+    <section id="shipments" class="tab-content active">
+      <h2>Shipments Overview</h2>
+      <div class="table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Weight (kg)</th>
+              <th>Destination</th>
+              <th>Container</th>
+              <th>Status</th>
+              <th>Cost</th>
+            </tr>
+          </thead>
+          <tbody id="shipmentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="optimization" class="tab-content">
+      <h2>Container Optimization</h2>
+      <div class="action-bar">
+        <button id="optimizeBtn" class="admin-button">Optimize Containers</button>
+      </div>
+      <div class="table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Container ID</th>
+              <th>Type</th>
+              <th>Capacity</th>
+              <th>Current Load</th>
+              <th>Shipments</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="containerTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="fleet" class="tab-content">
+      <h2>Fleet Management</h2>
+      <div class="table-container">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Vehicle</th>
+              <th>Type</th>
+              <th>Capacity (kg)</th>
+              <th>Fuel Cost/km</th>
+              <th>Crew Cost</th>
+              <th>Maintenance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="fleetTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="inventory" class="tab-content">
+      <h2>Inventory Management</h2>
+      <div class="action-bar">
+        <button id="addStockBtn" class="admin-button">Add Stock</button>
+      </div>
+      <div class="inventory-grid">
+        <div class="inventory-card" id="freshStock">
+          <h3>Fresh Products</h3>
+          <div class="stock-info">
+            <span class="stock-amount">0</span>
+            <span class="stock-unit">kg</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <span class="stock-status">-</span>
+          </div>
+        </div>
+        <div class="inventory-card" id="frozenStock">
+          <h3>Frozen Products</h3>
+          <div class="stock-info">
+            <span class="stock-amount">0</span>
+            <span class="stock-unit">kg</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <span class="stock-status">-</span>
+          </div>
+        </div>
+        <div class="inventory-card" id="organicStock">
+          <h3>Organic Products</h3>
+          <div class="stock-info">
+            <span class="stock-amount">0</span>
+            <span class="stock-unit">kg</span>
+          </div>
+          <div style="margin-top: 1rem;">
+            <span class="stock-status">-</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="financials" class="tab-content">
+      <h2>Financial Overview</h2>
+      <div class="financial-grid">
+        <div class="financial-card">
+          <h3>Gross Revenue</h3>
+          <div class="amount" id="grossRevenue">₺0</div>
+        </div>
+        <div class="financial-card">
+          <h3>Total Expenses</h3>
+          <div class="amount" id="totalExpenses">₺0</div>
+        </div>
+        <div class="financial-card">
+          <h3>Tax (20%)</h3>
+          <div class="amount" id="taxAmount">₺0</div>
+        </div>
+        <div class="financial-card">
+          <h3>Net Profit</h3>
+          <div class="amount" id="netProfit">₺0</div>
+        </div>
+      </div>
+      <div class="financial-details">
+        <h3>Expense Breakdown</h3>
+        <div id="expenseChart"></div>
+      </div>
+    </section>
+
+    <section id="reports" class="tab-content">
+      <h2>Reports</h2>
+      <div class="action-bar">
+        <button id="generateReportBtn" class="admin-button">Generate Report</button>
+        <button id="exportReportBtn" class="admin-button">Export as PDF</button>
+      </div>
+      <div id="reportContent" class="report-container"></div>
+    </section>
+  </main>
+
+  <!-- Add Stock Modal -->
+  <div id="addStockModal" class="modal">
+    <div class="modal-content">
+      <h3>Add Stock</h3>
+      <form id="addStockForm">
+        <div class="form-group">
+          <label for="productType">Product Type</label>
+          <select id="productType" required>
+            <option value="Fresh">Fresh</option>
+            <option value="Frozen">Frozen</option>
+            <option value="Organic">Organic</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="amount">Amount (kg)</label>
+          <input type="number" id="amount" min="1" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="admin-button">Add</button>
+          <button type="button" class="admin-button secondary" onclick="closeModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/admin.js"></script>
+  <script src="js/fleet.js"></script>
+  <script src="js/inventory.js"></script>
+  <script src="js/financial.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>

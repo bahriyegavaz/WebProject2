@@ -1,0 +1,5 @@
+[
+  { "item": "Blueberries", "quantity": 1200, "status": "Fresh" },
+  { "item": "Strawberries", "quantity": 800, "status": "Expiring Soon" },
+  { "item": "Apples", "quantity": 1500, "status": "Fresh" }
+]

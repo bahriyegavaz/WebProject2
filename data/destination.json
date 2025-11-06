@@ -1,0 +1,23 @@
+[
+    { "city": "Berlin", "country": "Germany", "distance": 3000, "mode": "land" },
+    { "city": "Paris", "country": "France", "distance": 2500, "mode": "land" },
+    { "city": "Rome", "country": "Italy", "distance": 2200, "mode": "land" },
+    { "city": "London", "country": "United Kingdom", "distance": 2800, "mode": "sea" },
+    { "city": "Madrid", "country": "Spain", "distance": 3100, "mode": "land" },
+    { "city": "Amsterdam", "country": "Netherlands", "distance": 2900, "mode": "land" },
+    { "city": "Athens", "country": "Greece", "distance": 500, "modes": ["Sea"] },
+    { "city": "Istanbul", "country": "Turkey", "distance": 700, "modes": ["Land", "Sea"] },
+    { "city": "Izmir", "country": "Turkey", "distance": 250, "modes": ["Land", "Sea"] },
+    { "city": "Antalya", "country": "Turkey", "distance": 400, "modes": ["Land", "Sea"] },
+    { "city": "Alexandria", "country": "Egypt", "distance": 1200, "modes": ["Sea"] },
+    { "city": "Marseille", "country": "France", "distance": 2000, "modes": ["Sea"] },
+    { "city": "Barcelona", "country": "Spain", "distance": 2200, "modes": ["Sea"] },
+    { "city": "Ankara", "country": "Turkey", "distance": 800, "modes": ["Land"] },
+    { "city": "Sofia", "country": "Bulgaria", "distance": 1100, "modes": ["Land"] },
+    { "city": "Bucharest", "country": "Romania", "distance": 1400, "modes": ["Land"] },
+    { "city": "Warsaw", "country": "Poland", "distance": 2600, "mode": "land" },
+    { "city": "Copenhagen", "country": "Denmark", "distance": 3200, "mode": "sea" },
+    { "city": "Vienna", "country": "Austria", "distance": 2100, "mode": "land" },
+    { "city": "Budapest", "country": "Hungary", "distance": 1900, "mode": "land" },
+    { "city": "New York", "country": "USA", "distance": 8500, "mode": "sea" }
+]
